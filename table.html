@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú Gaceta e Infraestructura</title>
+  <style>
+    /* === ESTILO GENERAL === */
+    body {
+      margin: 0;
+      font-family: "Century Gothic", sans-serif;
+      background-color: #CECCCC;
+      color: #000000;
+    }
+
+    /* === BARRA DE NAVEGACIÓN === */
+    nav {
+      background: linear-gradient(90deg, #855C2A, #A47837);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .menu {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .menu > li {
+      position: relative;
+      margin: 0 10px;
+    }
+
+    .menu > li > a {
+      display: block;
+      padding: 14px 25px;
+      text-decoration: none;
+      color: #DOBF8A;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+    }
+
+    .menu > li > a:hover {
+      background-color: #560216;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* === SUBMENÚ === */
+    .submenu {
+      display: none;
+      position: absolute;
+      top: 48px;
+      left: 0;
+      background-color: #A47837;
+      border-radius: 8px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      min-width: 220px;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    .submenu li {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .submenu li:last-child {
+      border-bottom: none;
+    }
+
+    .submenu a {
+      display: block;
+      padding: 12px 18px;
+      color: #000000;
+      background-color: #DOBF8A;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .submenu a:hover {
+      background-color: #560216;
+      color: #fff;
+      padding-left: 25px;
+    }
+
+    .menu > li:hover .submenu {
+      display: block;
+    }
+
+    /* === ANIMACIONES === */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* === RESPONSIVO === */
+    @media (max-width: 768px) {
+      nav {
+        text-align: center;
+      }
+
+      .menu {
+        flex-direction: column;
+      }
+
+      .menu > li {
+        width: 100%;
+      }
+
+      .submenu {
+        position: static;
+        box-shadow: none;
+        border-radius: 0;
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul class="menu">
+      <li>
+        <a href="#">Gaceta</a>
+        <ul class="submenu">
+          <li><a href="#">Servicios</a></li>
+          <li><a href="#">Colonias</a></li>
+          <li><a href="#">Unidades Administrativas</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">Infraestructura</a>
+        <ul class="submenu">
+          <li><a href="#">Pozos</a></li>
+          <li><a href="#">Cárcamos</a></li>
+          <li><a href="#">Plantas</a></li>
+          <li><a href="#">Tanques de Almacenamiento</a></li>
+          <li><a href="#">Presas de Gavión</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+</body>
+</html>
